@@ -1,0 +1,8 @@
+{"base_url": "http://127.0.0.1:8001", "testcases": [
+  {"id": "TC-001", "module": "Cart", "title": "The cart can be opened", "requirement": "R1",
+   "steps": [{"action": "goto", "value": "/"}, {"action": "click", "selector": "a"}, {"action": "expect_url", "value": "/cart"}],
+   "expected": "The cart page opens", "status": "unchecked"},
+  {"id": "TC-002", "module": "Cart", "title": "The total is correct", "requirement": "R2",
+   "steps": [{"action": "goto", "value": "/cart"}, {"action": "expect_value", "selector": "#total", "value": "150,000"}],
+   "expected": "Total 150,000", "status": "unchecked"}
+]}

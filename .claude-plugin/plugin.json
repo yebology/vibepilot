@@ -1,0 +1,8 @@
+{
+  "name": "vibepilot",
+  "version": "0.1.0",
+  "description": "Everything a vibecoder needs to ship safely: plain-language requirements, browser tests with screenshots, point-at-the-bug notes, and guardrails.",
+  "author": { "name": "vibepilot" },
+  "license": "MIT",
+  "keywords": ["vibecoding", "testing", "guardrails"]
+}

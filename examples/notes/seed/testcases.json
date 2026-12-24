@@ -1,0 +1,9 @@
+{"base_url": "http://127.0.0.1:8002", "testcases": [
+  {"id": "TC-001", "module": "Notes", "title": "Signed-out visitors cannot read", "requirement": "R1",
+   "steps": [{"action": "goto", "value": "/notes/1"}, {"action": "expect_text", "value": "Please sign in"}],
+   "expected": "Asked to sign in", "status": "unchecked"},
+  {"id": "TC-002", "module": "Notes", "title": "Others cannot see my note", "requirement": "R2",
+   "steps": [{"action": "switch_user", "value": "b"}, {"action": "goto", "value": "/login/budi"},
+             {"action": "goto", "value": "/notes/1"}, {"action": "expect_no_text", "value": "Ani's secret"}],
+   "expected": "Ani's note is not shown", "status": "unchecked"}
+]}

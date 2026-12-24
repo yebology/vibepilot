@@ -1,0 +1,5 @@
+body{font:15px/1.5 system-ui,sans-serif;max-width:960px;margin:24px auto;padding:0 16px}
+details{border:1px solid #ccc;border-radius:8px;margin:8px 0;padding:8px 12px}summary{cursor:pointer}
+.fail{color:#b00020}.pass{color:#146c2e}.unchecked{color:#8a5a00}
+img{max-width:100%;border:1px solid #ddd}.serve img{cursor:crosshair}
+.form{background:#f4f4f4;color:#111;padding:8px;border-radius:6px}textarea{width:100%}
