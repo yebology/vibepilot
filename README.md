@@ -60,6 +60,7 @@ Questions about who uses the app, what it stores, login, payments, and what must
 ### 🔨 Build — `/vibepilot:build`
 - Picks MVC, MVVM, or feature-based modules from your requirements.
 - Small functions, short files, split into components and helpers.
+- Follows DRY and SOLID, without adding layers that have no use.
 - No comments or docstrings in code. Explanations go in `docs/`.
 - Unit tests and integration tests.
 
@@ -113,7 +114,7 @@ Remembers your corrections for the next session.
 | Deleting data, force push, production changes | ❓ Asks you first |
 | Duplicate definitions | ⚠️ Warning |
 | Function over 30 lines, file over 150 lines | ⚠️ Warning |
-| Architecture choice, test quality | 🤝 Depends on the agent following the skill |
+| Architecture choice, DRY and SOLID, test quality | 🤝 Depends on the agent following the skill |
 
 ## 🛟 Safety net
 

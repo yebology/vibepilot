@@ -24,6 +24,17 @@ Choose the smallest one that fits and tell the user in one plain sentence.
 - One file has one responsibility. Split a file over 150 lines into components, helpers, or modules.
 - No duplicated logic, no spaghetti: views do not query the database, controllers stay thin.
 
+## DRY and SOLID
+
+- **DRY**: before writing a function or constant, search for an existing one and reuse it. One rule lives in one place. Do not merge code that only looks alike but changes for different reasons.
+- **Single responsibility**: a class or module has one reason to change.
+- **Open/closed**: add new behavior by adding code, not by growing an if/switch chain.
+- **Liskov substitution**: a subtype works wherever its base type is expected.
+- **Interface segregation**: callers depend only on the methods they use.
+- **Dependency inversion**: business logic receives its database, network, and clock as parameters, so unit tests can replace them.
+
+Apply these where the requirements need them. Do not add an interface or layer that has only one use and no test reason.
+
 ## Tests
 
 Write both, in separate folders (for example `tests/unit`, `tests/integration`):
