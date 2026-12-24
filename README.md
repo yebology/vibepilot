@@ -6,6 +6,8 @@
 
 A Claude Code plugin for people who build with AI but do not read code.
 
+**For web apps and PWAs. Not for native mobile apps.**
+
 `💬 Ask` → `🔨 Build` → `📸 Prove` → `👉 Point at what's wrong` → `🚀 Release`
 
 MIT license · runs on your computer · no telemetry · early version 0.1.0
@@ -100,7 +102,7 @@ Acts like a stranger against **your own local app**: a second account, signed-ou
 Checks secrets, `.env`, debug mode, and tests automatically. Permissions, database, HTTPS, cost limits, backups and more stay **unchecked** until really verified.
 
 ### 🧱 Stack and hosting — `/vibepilot:pick-stack`
-Picks a stack that fits your project (HTML, Astro, Laravel, WordPress, Next.js, or Python), with **PostgreSQL** as the default database. Gives cost and limits from official pages. No stack is marked as tested yet.
+Uses only your answers from the questions to pick the frontend, backend, database, and ORM that fit your project (HTML, Astro, Laravel, WordPress, Next.js, or Python), with **PostgreSQL** as the default database. Gives cost and limits from official pages. No stack is marked as tested yet.
 
 ### 🧠 Learn — `/vibepilot:learn`
 Remembers your corrections for the next session.
@@ -143,7 +145,8 @@ vibepilot also adds `.vibepilot/` (and `.env` when one is written) to your `.git
 
 - Guardrails match text patterns. They can miss things or block wrongly.
 - Passing checks does **not** mean your app is secure.
-- Browser tests cover web apps on `localhost` only.
+- Web apps and PWAs only: no native iOS or Android apps.
+- Browser tests cover web apps on `localhost` only. Installing a PWA and offline use are not tested automatically.
 - The browser path and the hooks have not yet been tried in a real session.
 - Long-function warnings cover Python and JavaScript/TypeScript, not PHP.
 - No evaluation has been run, so there is no evidence yet that this helps.

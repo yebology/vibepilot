@@ -4,7 +4,7 @@ This document is for the agent that builds vibepilot. Background is in [product]
 
 ## 1. Summary
 
-vibepilot is a Claude Code plugin for people who do not understand engineering yet. The flow: **Ask, Build, Prove, Point at what's wrong, Release.**
+vibepilot is a Claude Code plugin for people who do not understand engineering yet. The flow: **Ask, Build, Prove, Point at what's wrong, Release.** It builds web apps and PWAs, not native mobile apps.
 
 Rules for all features:
 

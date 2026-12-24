@@ -2,7 +2,7 @@
 
 ## 6. Out of scope
 
-- Mobile and desktop apps.
+- Native mobile and desktop apps. Only web apps and PWAs.
 - Automatic deployment.
 - Paying for or buying anything.
 - Testing other people's apps.
@@ -22,6 +22,8 @@ Decided:
 - Public repo, MIT license.
 - The stack is decided from the user's requirements.
 - PostgreSQL is the default database; Supabase only when the user asks.
+- Docker is optional, never required.
+- The stack is chosen only from the recorded requirement answers, checked by `scripts/stack_answers.py`.
 
 Still open; ask the project owner, do not guess:
 
