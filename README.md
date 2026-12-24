@@ -61,6 +61,7 @@ Questions about who uses the app, what it stores, login, payments, and what must
 - Picks MVC, MVVM, or feature-based modules from your requirements.
 - Small functions, short files, split into components and helpers.
 - Follows DRY and SOLID, without adding layers that have no use.
+- All create, read, update, and delete go through an ORM.
 - No comments or docstrings in code. Explanations go in `docs/`.
 - Unit tests and integration tests.
 
@@ -99,7 +100,7 @@ Acts like a stranger against **your own local app**: a second account, signed-ou
 Checks secrets, `.env`, debug mode, and tests automatically. Permissions, database, HTTPS, cost limits, backups and more stay **unchecked** until really verified.
 
 ### 🧱 Stack and hosting — `/vibepilot:pick-stack`
-Suggests a stack and hosting with cost and limits, reading prices from official pages. A list of tested stacks is not decided yet.
+Picks a stack that fits your project (HTML, Astro, Laravel, WordPress, Next.js, or Python), with **PostgreSQL** as the default database. Gives cost and limits from official pages. No stack is marked as tested yet.
 
 ### 🧠 Learn — `/vibepilot:learn`
 Remembers your corrections for the next session.
@@ -111,7 +112,7 @@ Remembers your corrections for the next session.
 | Secrets in code, `.env` in git | ⛔ Blocked |
 | New comments or docstrings | ⛔ Blocked |
 | Code changed without passing tests | ✋ Agent is stopped once, then reports "unchecked" |
-| Deleting data, force push, production changes | ❓ Asks you first |
+| Deleting data, force push, production changes, new raw SQL | ❓ Asks you first |
 | Duplicate definitions | ⚠️ Warning |
 | Function over 30 lines, file over 150 lines | ⚠️ Warning |
 | Architecture choice, DRY and SOLID, test quality | 🤝 Depends on the agent following the skill |
@@ -144,6 +145,7 @@ vibepilot also adds `.vibepilot/` (and `.env` when one is written) to your `.git
 - Passing checks does **not** mean your app is secure.
 - Browser tests cover web apps on `localhost` only.
 - The browser path and the hooks have not yet been tried in a real session.
+- Long-function warnings cover Python and JavaScript/TypeScript, not PHP.
 - No evaluation has been run, so there is no evidence yet that this helps.
 
 ## 🛠️ Development

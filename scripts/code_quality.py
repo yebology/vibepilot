@@ -13,6 +13,10 @@ C_TOKEN = re.compile(
 HTML_COMMENT = re.compile(r"<!--(?!\[).*?-->", re.S)
 JS_FUNCTION = re.compile(r"(?:function\s+(\w+)\s*\([^)]*\)|(?:const|let)\s+(\w+)\s*=\s*(?:async\s*)?\([^)]*\)\s*=>)[^{;\n]*\{")
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
+QUERY_SUFFIXES = {".py", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".php"}
+RAW_SQL = re.compile(
+    r"""["'`]\s*(?:SELECT\s[^"'`;]*?\sFROM|INSERT\s+INTO|UPDATE\s+\w+\s+SET|DELETE\s+FROM)\s"""
+    r"""|\$(?:queryRaw|executeRaw)|\bDB::(?:raw|select|statement)\b|\b(?:where|select|order[Bb]y)Raw\b""")
 
 
 def _python_tree(text):
@@ -89,3 +93,10 @@ def long_file(suffix, text):
     if suffix not in C_STYLE | {".py"} or lines <= MAX_FILE_LINES:
         return []
     return [f"file is {lines} lines (limit {MAX_FILE_LINES}): move parts into components or helper files"]
+
+
+def raw_queries(path, text):
+    if path.suffix.lower() not in QUERY_SUFFIXES or {"migrations", "tests"} & set(path.parts):
+        return []
+    lines = sorted({text.count("\n", 0, match.start()) + 1 for match in RAW_SQL.finditer(text)})
+    return [f"raw SQL on line {line}: use the project's ORM" for line in lines[:5]]

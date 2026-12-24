@@ -11,6 +11,8 @@ MESSAGES = {
                "Blocked: a password or secret key would end up in the code; keep it in the .env file."),
     "comment": ("Diblokir: kode tidak boleh punya comment atau docstring; tulis penjelasan di folder docs/.",
                 "Blocked: code must not contain comments or docstrings; write explanations in docs/."),
+    "raw_sql": ("Kode ini memakai SQL mentah; semua baca dan tulis data harus lewat ORM. Setujui hanya kalau ORM benar-benar tidak bisa.",
+                "This code uses raw SQL; all data access must go through the ORM. Approve only if the ORM truly cannot do it."),
     "env_git": ("Diblokir: file .env berisi rahasia dan tidak boleh masuk git.",
                 "Blocked: the .env file holds secrets and must not go into git."),
     "delete_files": ("Perintah ini menghapus file; setujui hanya kalau kamu memang mau.",

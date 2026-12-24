@@ -1,3 +1,4 @@
+from pathlib import Path
 import sys
 
 from helpers import ROOT, Project
@@ -18,6 +19,19 @@ class Quality(Project):
         self.assertTrue(code_quality.comments(".js", "let a = 1 // why"))
         self.assertEqual(code_quality.comments(".js", "const u = 'http://x'; s.split(/\\//)"), [])
         self.assertEqual(code_quality.comments(".py", "#!/usr/bin/env python3\nx = '# no'\n"), [])
+
+    def test_raw_sql_warning(self):
+        warn = code_quality.raw_queries
+        self.assertEqual(len(warn(Path("api/users.ts"), "db.query(`SELECT * FROM users`)")), 1)
+        self.assertEqual(len(warn(Path("a.ts"), "prisma.$queryRaw`x`")), 1)
+        self.assertEqual(warn(Path("a.ts"), "prisma.user.findMany(); t('Select a file from the list')"), [])
+        self.assertEqual(warn(Path("migrations/1.py"), "'DELETE FROM users '"), [])
+
+    def test_new_raw_sql_needs_approval(self):
+        write = {"file_path": str(self.root / "a.py"), "content": "q = 'SELECT * FROM users'\n"}
+        self.assertEqual(guard.check("Write", write, self.root), ("ask", "raw_sql"))
+        self.write("a.py", write["content"])
+        self.assertIsNone(guard.check("Write", write, self.root))
 
     def test_long_function_warning(self):
         body = "def f():\n" + "    x = 1\n" * 40

@@ -82,4 +82,5 @@ Shape of one note:
 | No new comments or docstrings; documentation lives in `docs/` | `PreToolUse` hook (blocks) |
 | Small functions that call subfunctions; no spaghetti code | `PostToolUse` hook (warns above 30 lines) |
 | Short files, split into components and helpers | `PostToolUse` hook (warns above 150 lines) |
+| All CRUD goes through an ORM | `build` skill; `PreToolUse` hook asks the user before new raw SQL |
 | DRY and SOLID | `build` skill; `PostToolUse` hook warns on identical definitions |

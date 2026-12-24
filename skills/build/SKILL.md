@@ -24,6 +24,15 @@ Choose the smallest one that fits and tell the user in one plain sentence.
 - One file has one responsibility. Split a file over 150 lines into components, helpers, or modules.
 - No duplicated logic, no spaghetti: views do not query the database, controllers stay thin.
 
+## Database
+
+**All create, read, update, and delete operations go through an ORM, in every project.**
+
+- Use Prisma or Drizzle (JavaScript/TypeScript), Eloquent (Laravel), SQLAlchemy or Django ORM (Python). In WordPress, use its data API (`WP_Query`, `wp_insert_post`, and so on).
+- No SQL strings or raw-query helpers. If the ORM truly cannot express a query, explain why, get the user's approval, and use parameters.
+- Schema changes go through the ORM's migrations.
+- With a frontend and backend, the frontend never talks to the database; it calls the backend.
+
 ## DRY and SOLID
 
 - **DRY**: before writing a function or constant, search for an existing one and reuse it. One rule lives in one place. Do not merge code that only looks alike but changes for different reasons.

@@ -15,6 +15,6 @@ Everything is written from scratch. Do not copy code or text from `vibe-claude`,
 
 - **Try to break it**: a second account tries to see the first account's data, odd input, search the page for API keys. Only the user's own local app.
 - **Pre-release check**: the [security list](../product/guardrails.md), result "ready to release" or "not ready, because".
-- **Stack and hosting choice**: the stack is decided from the user's requirements, picked from 2 or 3 tested stacks. Prices and free-tier limits are checked on the official pages at that moment.
+- **Stack and hosting choice**: the stack is decided from the user's requirements, picked by compatibility (see skill `pick-stack`), with PostgreSQL as the default database. Prices and free-tier limits are checked on the official pages at that moment.
 - **Anti-duplication**: a warning, not a block.
 - **Learning from user corrections**.

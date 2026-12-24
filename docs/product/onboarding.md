@@ -23,7 +23,7 @@ Writing requirements already exists in other tools (`spec-kit` and Kiro). Kiro a
 
 ## Tech stack
 
-The tool decides, not the user. Provide 2 or 3 fixed, tested stacks, then choose from the answers at the entry point, for example:
+The tool decides, not the user. Choose by compatibility: an existing project, then user constraints, then the answers at the entry point. PostgreSQL is the default database. Typical needs:
 
 - plain web
 - web with login and data

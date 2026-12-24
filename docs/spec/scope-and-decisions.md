@@ -21,6 +21,7 @@ Decided:
 - Code is written from scratch; no reuse of other plugins.
 - Public repo, MIT license.
 - The stack is decided from the user's requirements.
+- PostgreSQL is the default database; Supabase only when the user asks.
 
 Still open; ask the project owner, do not guess:
 

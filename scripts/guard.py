@@ -2,7 +2,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from code_quality import added_comments
+from code_quality import added_comments, raw_queries
 from common import find_secrets
 
 ASK_RULES = [
@@ -39,6 +39,20 @@ def adds_comment(path, tool, tool_input):
     if tool == "NotebookEdit":
         return False
     return bool(added_comments(path.suffix.lower(), *file_after(path, tool, tool_input)))
+
+
+def adds_raw_query(root, path, tool, tool_input):
+    relative = path.relative_to(root) if path.is_relative_to(root) else path
+    old, new = file_after(path, tool, tool_input)
+    return len(raw_queries(relative, new)) > len(raw_queries(relative, old))
+
+
+def check_quality(root, path, tool, tool_input):
+    if adds_comment(path, tool, tool_input):
+        return "deny", "comment"
+    if tool != "NotebookEdit" and adds_raw_query(root, path, tool, tool_input):
+        return "ask", "raw_sql"
+    return None
 
 
 def untracked_text(root):
@@ -87,7 +101,7 @@ def check_edit(tool, tool_input, root):
     text = "\n".join(str(e.get(k, "")) for e in edits for k in ("content", "new_string", "new_source"))
     if find_secrets(text):
         return "deny", "secret"
-    return ("deny", "comment") if adds_comment(root / path, tool, tool_input) else None
+    return check_quality(root, root / path, tool, tool_input)
 
 
 def check(tool, tool_input, root):
