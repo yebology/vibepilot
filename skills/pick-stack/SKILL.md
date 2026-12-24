@@ -33,7 +33,7 @@ Tell the user, in plain words, what the screen part and the server part will be,
 
 **Docker is optional**; never require it. Use it only if it is already installed (for example to run PostgreSQL locally), the chosen hosting needs a container or is a VPS, or a team needs the same development environment. Otherwise install PostgreSQL directly or use a managed development database.
 
-**No stack has been tested by vibepilot yet.** Say so, give the reason for the choice in one plain sentence, and ask for approval.
+**Do not ask the user to approve the stack**; they cannot judge it. Tell them what is used and why in one plain sentence, what it costs and limits, then continue. Change it only if they object or their answers change. **No stack has been tested by vibepilot yet**; say so. Still ask before anything that costs money or downloads software.
 
 If they want to release, ask (at most 3 per turn): how many people this month, do they use it at the same time, are photos or videos uploaded, how much can they pay per month.
 
