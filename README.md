@@ -165,7 +165,7 @@ claude plugin validate .
 
 To try an example, copy `examples/shop` to an empty folder, put the files from `seed/` into `.vibepilot/`, start `python3 app.py`, then say "test it".
 
-More: [how it works](docs/ARCHITECTURE.md) · [specification](docs/vibepilot-spec.md) · [background and data](docs/vibepilot.md) · [evaluation plan](eval/README.md)
+More: [how it works](docs/ARCHITECTURE.md) · [all documents](docs/README.md) · [specification](docs/spec/overview.md) · [research and data](docs/research/problem.md) · [evaluation plan](eval/README.md)
 
 ## 📄 License
 
